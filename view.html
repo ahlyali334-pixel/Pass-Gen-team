@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>PassGen | عرض</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2092/2092663.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #4a90e2; --bg-dark: #1a1a2e; --card-bg: #16213e; --text-color: #ffffff; }
+        body.theme-white { --bg-dark: #f0f2f5; --card-bg: #ffffff; --text-color: #1a1a2e; --primary: #4a90e2; }
+        body.theme-black { --bg-dark: #000000; --card-bg: #111111; --text-color: #ffffff; --primary: #e91e63; }
+        body.theme-blue { --bg-dark: #0f172a; --card-bg: #1e293b; --text-color: #f8fafc; --primary: #38bdf8; }
+        body.theme-purple { --bg-dark: #2d1b4e; --card-bg: #3b2667; --text-color: #f5f3ff; --primary: #a78bfa; }
+
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg-dark); color: var(--text-color); margin: 0; transition: 0.4s; text-align: center; }
+        .navbar { background: var(--card-bg); padding: 0.8rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .nav-brand { font-size: 1.4rem; font-weight: bold; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .nav-links a { color: var(--text-color); text-decoration: none; font-weight: bold; margin: 0 10px; }
+        .container { max-width: 800px; margin: 40px auto; padding: 30px; background: var(--card-bg); border-radius: 15px; }
+        textarea { width: 100%; height: 120px; background: rgba(0,0,0,0.2); color: #2ecc71; border: 1px solid #888; border-radius: 8px; padding: 10px; font-family: monospace; box-sizing: border-box; margin-bottom: 10px; }
+        #output { display: grid; gap: 5px; margin-top: 20px; background: white; padding: 15px; border-radius: 10px; }
+        .cell { background: #e3f2fd; color: #333; padding: 8px; font-weight: bold; border-radius: 4px; border: 1px solid #ccc; }
+        .btn { background: var(--primary); color: white; padding: 12px; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><i class="fas fa-shield-alt"></i> PassGen Team</div>
+        <div class="nav-links">
+            <a href="index.html">الرئيسية</a>
+            <a href="generator.html">المولد</a>
+            <a href="how_it_works.html">كيف يعمل؟</a>
+            <a href="view.html" style="color:var(--primary)">عرض بطاقة</a>
+            <a href="about.html">حول</a>
+        </div>
+        <div class="theme-switcher">
+            <div class="color-dot" style="background:#fff" onclick="changeTheme('white')"></div>
+            <div class="color-dot" style="background:#000" onclick="changeTheme('black')"></div>
+            <div class="color-dot" style="background:#38bdf8" onclick="changeTheme('blue')"></div>
+            <div class="color-dot" style="background:#a78bfa" onclick="changeTheme('purple')"></div>
+        </div>
+    </nav>
+    <div class="container">
+        <h1>عرض بطاقة سابقة</h1>
+        <textarea id="input" placeholder="الصق محتوى الملف النصي هنا ليتم رسمه..."></textarea>
+        <button class="btn" onclick="render()">رسم الشبكة</button>
+        <div id="output"></div>
+    </div>
+    <script>
+        function changeTheme(themeName) {
+            document.body.className = '';
+            if (themeName !== 'dark') document.body.classList.add('theme-' + themeName);
+            localStorage.setItem('saved-theme', themeName);
+        }
+        (function() {
+            const theme = localStorage.getItem('saved-theme');
+            if (theme) changeTheme(theme);
+        })();
+
+        function render() {
+            const val = document.getElementById('input').value.trim();
+            if(!val) return;
+            const rows = val.split('\n');
+            const grid = document.getElementById('output');
+            grid.innerHTML = "";
+            const cols = rows[0].trim().split(/\s+/).length;
+            grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+            rows.forEach(row => row.trim().split(/\s+/).forEach(char => {
+                grid.innerHTML += `<div class="cell">${char}</div>`;
+            }));
+        }
+    </script>
+</body>
+</html>

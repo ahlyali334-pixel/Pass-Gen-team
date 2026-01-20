@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassGen | الرئيسية</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2092/2092663.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #4a90e2; --bg-dark: #1a1a2e; --card-bg: #16213e; --text-color: #ffffff; }
+        body.theme-white { --bg-dark: #f0f2f5; --card-bg: #ffffff; --text-color: #1a1a2e; --primary: #007bff; }
+        body.theme-black { --bg-dark: #000000; --card-bg: #111111; --text-color: #ffffff; --primary: #e91e63; }
+        body.theme-blue { --bg-dark: #0d1b2a; --card-bg: #1b263b; --text-color: #e0e1dd; --primary: #38bdf8; }
+        body.theme-purple { --bg-dark: #2d1b4e; --card-bg: #3b2667; --text-color: #f5f3ff; --primary: #a78bfa; }
+
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg-dark); color: var(--text-color); margin: 0; text-align: center; transition: 0.4s; overflow-x: hidden; }
+        .navbar { background: var(--card-bg); padding: 0.8rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .nav-brand { font-size: 1.4rem; font-weight: bold; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .nav-links a { color: var(--text-color); text-decoration: none; font-weight: bold; margin: 0 10px; transition: 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary); }
+        .theme-switcher { display: flex; gap: 8px; align-items: center; }
+        .color-dot { width: 18px; height: 18px; border-radius: 50%; cursor: pointer; border: 2px solid #888; transition: 0.2s; }
+        .hero { padding: 100px 20px; }
+        .btn { padding: 15px 35px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; margin: 10px; transition: 0.3s; background: var(--primary); color: white; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><i class="fas fa-shield-alt"></i> PassGen Team</div>
+        <div class="nav-links">
+            <a href="index.html" style="color:var(--primary)">الرئيسية</a>
+            <a href="generator.html">المولد</a>
+            <a href="how_it_works.html">كيف يعمل؟</a>
+            <a href="view.html">عرض بطاقة</a>
+            <a href="about.html">حول</a>
+        </div>
+        <div class="theme-switcher">
+            <div class="color-dot" style="background:#fff" onclick="changeTheme('white')"></div>
+            <div class="color-dot" style="background:#000" onclick="changeTheme('black')"></div>
+            <div class="color-dot" style="background:#38bdf8" onclick="changeTheme('blue')"></div>
+            <div class="color-dot" style="background:#a78bfa" onclick="changeTheme('purple')"></div>
+            <div class="color-dot" style="background:#1a1a2e" onclick="changeTheme('dark')"></div>
+        </div>
+    </nav>
+    <section class="hero">
+        <i class="fas fa-lock" style="font-size: 5rem; color: var(--primary); margin-bottom: 20px;"></i>
+        <h1>أهلاً بك في PassGen</h1>
+        <p>نظام توليد شبكة كلمات المرور لضمان أقصى حماية لبياناتك الشخصية.</p>
+        <a href="generator.html" class="btn">ابدأ بتوليد بطاقتك</a>
+    </section>
+    <script>
+        function changeTheme(themeName) {
+            document.body.className = '';
+            if (themeName !== 'dark') document.body.classList.add('theme-' + themeName);
+            localStorage.setItem('saved-theme', themeName);
+        }
+        (function() {
+            const theme = localStorage.getItem('saved-theme');
+            if (theme) changeTheme(theme);
+        })();
+    </script>
+</body>
+</html>
